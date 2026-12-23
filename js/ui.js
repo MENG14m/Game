@@ -41,7 +41,7 @@
     },
     sets() {
       const t = S().set, T = (k, n) => `<button class="tog" data-set="${k}" aria-pressed="${t[k]}">${n}<i>${t[k] ? 'เปิด' : 'ปิด'}</i></button>`;
-      show('sets', head('ตั้งค่า') + `<div class="sets">${T('sfx', 'เสียงต่อสู้')}${T('mus', 'ดนตรี')}${T('vib', 'สั่นเมื่อโดน (Android)')}${T('big', 'ปุ่มใหญ่พิเศษ')}</div><div class="act2"><p>${K.saveOK ? 'แต้ม อัปเกรด และความคืบหน้าบันทึกไว้ในเครื่องนี้อัตโนมัติ' : 'เบราว์เซอร์นี้ไม่ยอมให้บันทึกข้อมูล แต้มจะหายเมื่อปิดเกม ลองออกจากโหมดไม่ระบุตัวตน'}</p><button class="btn" data-act="wipe">ล้างข้อมูลทั้งหมด</button></div>`, 'full');
+      show('sets', head('ตั้งค่า') + `<div class="sets">${T('sfx', 'เสียงต่อสู้')}${T('mus', 'ดนตรี')}${T('vib', 'สั่นเมื่อโดน (Android)')}${T('big', 'ปุ่มใหญ่พิเศษ')}</div><div class="act2"><p>${K.app.rot ? 'ปลดล็อกการหมุนจอแล้วถือแนวนอน จะได้ภาพเต็มจอและไม่มีแถบนาฬิกา<br>' : ''}${K.saveOK ? 'แต้ม อัปเกรด และความคืบหน้าบันทึกไว้ในเครื่องนี้อัตโนมัติ' : 'เบราว์เซอร์นี้ไม่ยอมให้บันทึกข้อมูล แต้มจะหายเมื่อปิดเกม ลองออกจากโหมดไม่ระบุตัวตน'}</p><button class="btn" data-act="wipe">ล้างข้อมูลทั้งหมด</button></div>`, 'full');
     },
     pause() { show('pause', `<div class="box"><h2>หยุดเกม</h2><button class="btn hot" data-act="resume">สู้ต่อ</button><div class="row"><button class="btn" data-act="mute">${S().set.sfx || S().set.mus ? 'ปิดเสียงทั้งหมด' : 'เปิดเสียง'}</button><button class="btn" data-act="again">เริ่มแมตช์ใหม่</button><button class="btn" data-act="quit">ออกไปเมนู</button></div></div>`, 'veil'); },
     result(r) {

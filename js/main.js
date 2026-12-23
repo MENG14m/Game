@@ -4,21 +4,31 @@
   const st = document.getElementById('stage'), cv = document.getElementById('cv'), c = cv.getContext('2d', { alpha: false }), A = K.audio;
   const app = K.app = { match: null, scene: 'title', mode: '', ctl: new K.Ctl(), em: 16, pw: 0, ph: 0, sl: 0, sr: 0, sb: 0, st: 0, rot: false };
   const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'; document.body.append(probe);
-  let q = 2, box = { x: 0, y: 0 };
+  let q = 2, box = { x: 0, y: 0 }, sig = '';
+  const insets = () => { const p = getComputedStyle(probe); return [p.paddingTop, p.paddingRight, p.paddingBottom, p.paddingLeft].map(v => parseFloat(v) || 0); };
+  // iPhone แนวตั้ง: เว็บซ่อนนาฬิกา/แบตไม่ได้ จึงคืนระยะแถบสถานะเพื่อเลื่อนเกมลงมาให้พ้น
+  // บางครั้ง iOS รายงานขอบจอเป็น 0 ทั้งที่หน้าเว็บอยู่ใต้แถบสถานะ จึงต้องมีค่าสำรอง
+  const statusBar = top => {
+    if (top > 0 || !/iPhone|iPod/.test(navigator.userAgent)) return top;
+    const app = navigator.standalone || matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches || self !== self.top;
+    return app && innerHeight >= screen.height - 70 ? (screen.height >= 812 ? 56 : 20) : 0;
+  };
 
   const layout = () => {
     const w = innerWidth, h = innerHeight, coarse = matchMedia('(pointer:coarse)').matches; if (!w || !h) return;
     // มือถือแนวตั้ง: หมุนเกมให้เป็นแนวนอนเอง ไม่ต้องปลดล็อกการหมุนจอ
-    const rot = app.rot = coarse && h > w, W = rot ? h : w, H = rot ? w : h;
+    const I = insets(), rot = app.rot = coarse && h > w, bar = rot ? statusBar(I[0]) : 0, W = rot ? h - bar : w, H = rot ? w : h; sig = [w, h, ...I].join();
     K.W = K.clamp(Math.round(W / H * K.H), 900, 1300); const k = Math.min(W / K.W, H / K.H), pw = K.W * k, ph = K.H * k, ox = (W - pw) / 2, oy = (H - ph) / 2; Object.assign(app, { pw, ph, em: ph / 24 });
-    st.style.width = pw + 'px'; st.style.height = ph + 'px'; st.style.fontSize = app.em + 'px'; box = { x: ox, y: oy, w };
-    if (rot) { st.style.left = (w - oy) + 'px'; st.style.top = ox + 'px'; st.style.transform = 'rotate(90deg)'; } else { st.style.left = ox + 'px'; st.style.top = oy + 'px'; st.style.transform = 'none'; }
-    const p = getComputedStyle(probe), I = [p.paddingTop, p.paddingRight, p.paddingBottom, p.paddingLeft].map(parseFloat), [t, r, b, l] = rot ? [I[1], I[2], I[3], I[0]] : I;
+    st.style.width = pw + 'px'; st.style.height = ph + 'px'; st.style.fontSize = app.em + 'px'; box = { x: bar + ox, y: oy, w };
+    if (rot) { st.style.left = (w - oy) + 'px'; st.style.top = (bar + ox) + 'px'; st.style.transform = 'rotate(90deg)'; } else { st.style.left = ox + 'px'; st.style.top = oy + 'px'; st.style.transform = 'none'; }
+    const [t, r, b, l] = rot ? [I[1], I[2], I[3], 0] : I;
     app.sl = Math.max(0, l - ox); app.sr = Math.max(0, r - ox); app.sb = Math.max(0, b - oy) * .5; app.st = Math.max(0, t - oy); for (const n of ['sl', 'sr', 'sb', 'st']) st.style.setProperty('--' + n, app[n] + 'px'); K.safe = Math.max(app.sl, app.sr) / k;
     const d = Math.min(devicePixelRatio || 1, q), px = Math.min(pw * d, 1900); cv.width = Math.round(px); cv.height = Math.round(px * K.H / K.W); K.ui.layout();
   };
   app.pt = e => app.rot ? { x: e.clientY - box.x, y: box.w - box.y - e.clientX } : { x: e.clientX - box.x, y: e.clientY - box.y };
   addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 250));
+  // iOS เปลี่ยนขนาดจอ/ขอบจอหลังเปิดแอปโดยไม่ส่ง event จึงเช็กเองเป็นระยะ
+  setInterval(() => { if ([innerWidth, innerHeight, ...insets()].join() !== sig) layout(); }, 500);
 
   // ---------- ฉากหน้าแรก ----------
   let doll, boss, tt = 0;
@@ -62,5 +72,10 @@
   };
   layout(); K.ui.go('title'); requestAnimationFrame(frame);
   if (document.fonts) for (const f of ['italic 800 20px Kanit', '500 20px Kanit']) document.fonts.load(f, 'กA').catch(() => {});
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    const had = navigator.serviceWorker.controller; let wait = 0;
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // มีเวอร์ชันใหม่: โหลดใหม่เองเมื่อไม่ได้อยู่ในแมตช์
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !wait) wait = setInterval(() => { if (!app.match) { clearInterval(wait); location.reload(); } }, 400); });
+  }
 }
