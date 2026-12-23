@@ -74,19 +74,19 @@ h3{font:italic 800 1.1em/1.35 Kanit,Tahoma,sans-serif}
 .chip{position:relative;overflow:hidden;background:#2e1c21;clip-path:polygon(.7em 0,100% 0,calc(100% - .7em) 100%,0 100%);height:var(--ch,4.4em);text-align:left}
 .chip canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .chip span{position:absolute;left:1.1em;bottom:.1em;font:italic 800 1em/1.4 Kanit,Tahoma,sans-serif;text-shadow:0 0 .3em var(--ink),.08em .08em 0 var(--ink)}
-.chips.ten{grid-template-columns:repeat(10,minmax(0,1fr));gap:.35em}.ten .chip{clip-path:polygon(.45em 0,100% 0,calc(100% - .45em) 100%,0 100%)}.ten .chip span{left:0;right:.3em;text-align:center;font-size:.76em;bottom:.15em}.ten .chip:disabled span{font-size:.76em}
-.chip.sel{background:var(--red);box-shadow:none}.chip.sel::after{content:"";position:absolute;inset:auto 0 0;height:.32em;background:var(--gold)}
+.chips.ten{grid-template-columns:repeat(10,minmax(0,1fr));gap:.35em}.ten .chip{clip-path:polygon(.45em 0,100% 0,calc(100% - .45em) 100%,0 100%)}/* ชื่ออยู่บนแถบทึบของตัวเองใต้ภาพ ไม่ซ้อนกับตัวละคร */.ten .chip span{left:0;right:0;bottom:0;padding-right:.4em;text-align:center;font-size:.76em;font-size:min(.76em,2.25cqw);line-height:1.65;background:var(--ink)}.ten .chip canvas{height:calc(100% - 1.25em);height:calc(100% - min(1.25em,3.7cqw));object-position:50% 38%}.ten .chip:disabled span{font-size:.76em;font-size:min(.76em,2.25cqw)}.chips.ten,.ladder{container-type:inline-size}
+.chip.sel{background:var(--red);box-shadow:none}.chip.sel::after{content:"";position:absolute;inset:0 0 auto;height:.28em;background:var(--gold)}
 .chip:disabled canvas{filter:brightness(0) opacity(.6)}.chip:disabled span{color:var(--ash)}
 .setup{flex:1;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:.55em .8em;align-items:center;min-height:0}
-.setup .chips{--ch:3.45em}.chip.map span{font-size:.7em;left:.9em}.chip span{white-space:nowrap}.chip:disabled span{font-size:.74em}.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em}.seg .btn{font-size:1em;min-height:2.4em;padding-inline:.4em}.seg .sel{background:var(--red)}
+.setup .chips{--ch:3.45em}.setup .ten{--ch:3.65em}.chip.map span{font-size:.7em;left:.9em}.chip span{white-space:nowrap}.chip:disabled span{font-size:.74em}.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em}.seg .btn{font-size:1em;min-height:2.4em;padding-inline:.4em}.seg .sel{background:var(--red)}
 .act2{display:flex;justify-content:flex-end;gap:.6em;align-items:center;flex:none}.act2 p{flex:1;font-size:.98em;color:var(--bone)}
 
 /* บันไดนักสู้ */
 .ladder{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.35em;flex:1;min-height:0}
 .rung{position:relative;overflow:hidden;background:#2e1c21;clip-path:polygon(.7em 0,100% 0,calc(100% - .7em) 100%,0 100%)}
 .rung canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rung div{position:absolute;inset:auto 0 0;padding:1.6em .7em .3em 0;text-align:center;background:linear-gradient(#0b070800,#0b0708e6 45%);font-size:.8em;line-height:1.3}.rung span{display:block;font-size:.72em;white-space:nowrap;color:var(--ash)}.rung b{display:block;font:italic 800 1.12em/1.35 Kanit,Tahoma,sans-serif}
-.rung.done canvas{filter:grayscale(1) brightness(.5)}.rung.done::after{content:"ชนะแล้ว";position:absolute;left:50%;top:32%;transform:translate(-50%,-50%) rotate(-12deg);font:italic 800 .95em Kanit,Tahoma,sans-serif;color:var(--gold);white-space:nowrap}
+.rung div{position:absolute;inset:auto 0 0;padding:1.6em .5em .3em 0;text-align:center;background:linear-gradient(#0b070800,#0b0708e6 45%);font-size:.8em;line-height:1.3}.rung span{display:block;font-size:.64em;font-size:min(.64em,1.16cqw);white-space:nowrap;color:var(--ash)}.rung b{display:block;font:italic 800 1.12em/1.35 Kanit,Tahoma,sans-serif;font-size:min(1.12em,2.2cqw)}
+.rung.done canvas{filter:grayscale(1) brightness(.5)}.rung.done::after{content:"ชนะแล้ว";position:absolute;left:50%;top:32%;transform:translate(-50%,-50%) rotate(-12deg);font:italic 800 .8em Kanit,Tahoma,sans-serif;color:var(--gold);white-space:nowrap}
 .rung.now{background:var(--red)}.rung.later canvas{filter:brightness(.42)}
 
 /* อัปสกิล */
