@@ -4,16 +4,18 @@
   const $ = s => document.querySelector(s), ui = $('#ui'), A = K.audio, S = () => K.save;
   const U = K.ui = { scr: '' };
   // ลำดับศึกในเส้นทางนักสู้
-  K.PATH = [['wei', 'wall', 0], ['sing', 'jungle', 2], ['gorak', 'cave', 3], ['vesna', 'town', 4], ['krod', 'final', 5]];
+  K.PATH = [['wei', 'wall', 0], ['sing', 'jungle', 1], ['gorak', 'cave', 2], ['vesna', 'town', 3], ['nil', 'jungle', 3], ['yami', 'town', 4], ['sorn', 'wall', 4], ['nakin', 'cave', 5], ['akh', 'final', 5], ['krod', 'final', 6]];
   K.LVS = [['ง่าย', 1], ['ปกติ', 4], ['โหด', 7], ['นรกแตก', 10]];
 
-  const face = (id, w = 260, h = 150, z = 1.75) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), R = K.ROSTER[id]; x.translate(w * .6, h * .5 + (id === 'krod' || id === 'gorak' ? 178 : 168) * z * R.s * .98); x.scale(z, z); K.drawFighter(x, K.doll(id), { light: -1 }); return c; };
+  // ภาพหน้านักสู้ วาดครั้งเดียวแล้วเก็บไว้
+  const faces = {}; const copy = o => { const c = document.createElement('canvas'); c.width = o.width; c.height = o.height; c.getContext('2d').drawImage(o, 0, 0); return c; };
+  const face = (id, w = 150, h = 130, z = 1.5) => { const key = id + w; if (!faces[key]) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), d = K.doll(id), q = d.rigd.head, s = d.R.s; x.translate(w * .47 - q.x * s * z, h * (h > w ? .4 : .5) - q.y * s * z); x.scale(z, z); K.drawFighter(x, d, { light: -1 }); faces[key] = c; } return copy(faces[key]); };
   const thumbs = {}; const thumb = id => { if (!thumbs[id]) { const c = document.createElement('canvas'); c.width = 330; c.height = 130; K.thumb(c, id); thumbs[id] = c; } const c = document.createElement('canvas'); c.width = 330; c.height = 130; c.getContext('2d').drawImage(thumbs[id], 0, 0); return c; };
   const open = id => id !== 'krod' || S().unlocked;
   const head = t => `<div class="top"><button class="back" data-go="title" aria-label="กลับ"></button><h2>${t}</h2><div class="pts">${K.fmt(S().pts)} <small>แต้ม</small></div></div>`;
   const show = (name, html, cls = '') => { U.scr = name; ui.innerHTML = `<section class="scr ${cls}" id="${name}">${html}</section>`; };
-  const chips = (row, ids, sel, lock) => ids.map(id => `<button class="chip ${row} ${id === sel ? 'sel' : ''}" data-${row}="${id}" ${lock && !open(id) ? 'disabled' : ''}><span>${row === 'map' ? K.STAGES[id].name : lock && !open(id) ? 'ชนะบอสก่อน' : K.ROSTER[id].name}</span></button>`).join('');
-  const fill = () => { ui.querySelectorAll('.chip').forEach(b => { const d = b.dataset, id = d.char || d.foe; b.prepend(id ? face(id) : thumb(d.map)); }); ui.querySelectorAll('.rung').forEach(b => b.prepend(face(b.dataset.id, 260, 330, 1.55))); };
+  const chips = (row, ids, sel, lock) => ids.map(id => `<button class="chip ${row} ${id === sel ? 'sel' : ''}" data-${row}="${id}" ${lock && !open(id) ? 'disabled' : ''}><span>${row === 'map' ? K.STAGES[id].name : lock && !open(id) ? 'ล็อก' : K.ROSTER[id].name}</span></button>`).join('');
+  const fill = () => { ui.querySelectorAll('.chip').forEach(b => { const d = b.dataset, id = d.char || d.foe; b.prepend(id ? face(id) : thumb(d.map)); }); ui.querySelectorAll('.rung').forEach(b => b.prepend(face(b.dataset.id, 151, 330, 1.42))); };
 
   const V = {
     title() {
@@ -24,13 +26,13 @@
     },
     path() {
       const s = S(), c = s.camp || { stage: 0, loop: s.clears }; if (!open(s.char)) s.char = 'sing'; const R = K.ROSTER[s.char];
-      show('path', head(`เส้นทางนักสู้${c.loop ? ` รอบที่ ${c.loop + 1}` : ''}`) + `<div class="ladder">${K.PATH.map(([id, st], i) => `<div class="rung ${i < c.stage ? 'done' : i === c.stage ? 'now' : 'later'}" data-id="${id}"><div><b>${K.ROSTER[id].name}</b>${K.STAGES[st].name}</div></div>`).join('')}</div>
-        <div class="chips" style="--ch:4.1em">${chips('char', K.IDS, s.char, true)}</div><div class="act2"><p><b>${R.name}</b> ${R.bio}</p><button class="btn hot" data-act="path">เข้าศึกที่ ${c.stage + 1}</button></div>`, 'full'); fill();
+      show('path', head(`เส้นทางนักสู้${c.loop ? ` รอบที่ ${c.loop + 1}` : ''}`) + `<div class="ladder">${K.PATH.map(([id, st], i) => `<div class="rung ${i < c.stage ? 'done' : i === c.stage ? 'now' : 'later'}" data-id="${id}"><div><b>${K.ROSTER[id].name}</b><span>${K.STAGES[st].name}</span></div></div>`).join('')}</div>
+        <div class="chips ten" style="--ch:4.4em">${chips('char', K.IDS, s.char, true)}</div><div class="act2"><p><b>${R.name}</b> ${R.bio}${s.unlocked ? '' : '<br>ชนะบอสศึกที่ 10 เพื่อปลดล็อกโครธัน'}</p><button class="btn hot" data-act="path">เข้าศึกที่ ${c.stage + 1}</button></div>`, 'full'); fill();
     },
     quick() {
       const s = S(), q = s.quick; if (!open(s.char)) s.char = 'sing'; if (!open(q.foe)) q.foe = 'wei';
-      show('quick', head('สู้ด่วน') + `<div class="setup"><h3>ตัวเรา</h3><div class="chips">${chips('char', K.IDS, s.char, true)}</div><h3>คู่ต่อสู้</h3><div class="chips">${chips('foe', K.IDS, q.foe, true)}</div><h3>สนาม</h3><div class="chips">${chips('map', K.MAPS, q.stage)}</div><h3>ความโหด</h3><div class="seg">${K.LVS.map(([n], i) => `<button class="btn ${i === q.lv ? 'sel' : ''}" data-lv="${i}">${n}</button>`).join('')}</div></div>
-        <div class="act2"><p>สกิล: ${K.ROSTER[s.char].skName}<br>อัลติ: ${K.ROSTER[s.char].ultName}</p><button class="btn hot" data-act="quick">เริ่มสู้</button></div>`, 'full'); fill();
+      show('quick', head('สู้ด่วน') + `<div class="setup"><h3>ตัวเรา</h3><div class="chips ten">${chips('char', K.IDS, s.char, true)}</div><h3>คู่ต่อสู้</h3><div class="chips ten">${chips('foe', K.IDS, q.foe, true)}</div><h3>สนาม</h3><div class="chips">${chips('map', K.MAPS, q.stage)}</div><h3>ความโหด</h3><div class="seg">${K.LVS.map(([n], i) => `<button class="btn ${i === q.lv ? 'sel' : ''}" data-lv="${i}">${n}</button>`).join('')}</div></div>
+        <div class="act2"><p><b>${K.ROSTER[s.char].name}</b> ${K.ROSTER[s.char].bio}<br>สกิล ${K.ROSTER[s.char].skName} / อัลติ ${K.ROSTER[s.char].ultName}</p><button class="btn hot" data-act="quick">เริ่มสู้</button></div>`, 'full'); fill();
     },
     ups() {
       const s = S(); show('ups', head('อัปสกิล') + `<div class="ups">${K.UPS.map(u => { const l = s.up[u.id], c = K.upCost(l), mx = l >= K.UP_MAX; return `<div class="up"><div><h3>${u.name}</h3><p>${u.desc}</p><div class="pips" aria-label="ระดับ ${l} จาก ${K.UP_MAX}">${Array.from({ length: K.UP_MAX }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('')}</div></div><button class="btn ${!mx && s.pts >= c ? 'gold' : ''}" data-up="${u.id}" ${mx ? 'disabled' : ''}>${mx ? 'เต็ม' : `อัป<small>${K.fmt(c)} แต้ม</small>`}</button></div>`; }).join('')}</div><div class="act2"><p>ผลอัปเกรดใช้กับนักสู้ทุกตัว ได้แต้มจากการแข่งทุกครั้ง แพ้ก็ยังได้ครึ่งหนึ่ง</p></div>`, 'full');
@@ -43,7 +45,7 @@
       const t = S().set, T = (k, n) => `<button class="tog" data-set="${k}" aria-pressed="${t[k]}">${n}<i>${t[k] ? 'เปิด' : 'ปิด'}</i></button>`;
       show('sets', head('ตั้งค่า') + `<div class="sets">${T('sfx', 'เสียงต่อสู้')}${T('mus', 'ดนตรี')}${T('vib', 'สั่นเมื่อโดน (Android)')}${T('big', 'ปุ่มใหญ่พิเศษ')}</div><div class="act2"><p>${K.app.rot ? 'ปลดล็อกการหมุนจอแล้วถือแนวนอน จะได้ภาพเต็มจอและไม่มีแถบนาฬิกา<br>' : ''}${K.saveOK ? 'แต้ม อัปเกรด และความคืบหน้าบันทึกไว้ในเครื่องนี้อัตโนมัติ' : 'เบราว์เซอร์นี้ไม่ยอมให้บันทึกข้อมูล แต้มจะหายเมื่อปิดเกม ลองออกจากโหมดไม่ระบุตัวตน'}</p><button class="btn" data-act="wipe">ล้างข้อมูลทั้งหมด</button></div>`, 'full');
     },
-    pause() { show('pause', `<div class="box"><h2>หยุดเกม</h2><button class="btn hot" data-act="resume">สู้ต่อ</button><div class="row"><button class="btn" data-act="mute">${S().set.sfx || S().set.mus ? 'ปิดเสียงทั้งหมด' : 'เปิดเสียง'}</button><button class="btn" data-act="again">เริ่มแมตช์ใหม่</button><button class="btn" data-act="quit">ออกไปเมนู</button></div></div>`, 'veil'); },
+    pause() { show('pause', `<div class="box"><h2>หยุดเกม</h2><button class="btn hot" data-act="resume">สู้ต่อ</button><div class="row"><button class="btn" data-act="quit">ออกจากเกม</button><button class="btn" data-act="again">เริ่มแมตช์ใหม่</button><button class="btn" data-act="mute">${S().set.sfx || S().set.mus ? 'ปิดเสียงทั้งหมด' : 'เปิดเสียง'}</button></div><p class="note">ออกแล้วกลับหน้าเมนู แต้มเดิมไม่หาย แต่แมตช์นี้ต้องเริ่มใหม่</p></div>`, 'veil'); },
     result(r) {
       const next = r.mode === 'path';
       show('result', `<h2 class="${r.win ? 'w' : ''}">${r.clear ? 'พิชิตโครธัน' : r.win ? 'ชนะ' : 'พ่ายแพ้'}</h2><dl><dt>คะแนนแมตช์</dt><dd>${K.fmt(r.score)}</dd><dt>คอมโบสูงสุด</dt><dd>${r.combo}</dd>${r.perfect ? `<dt>ยกไร้รอยแผล</dt><dd>${r.perfect}</dd>` : ''}${r.clear ? '<dt>โบนัสจบเส้นทาง</dt><dd>10,000</dd>' : ''}<dt class="t">ได้แต้ม</dt><dd class="t">+${K.fmt(r.gain)}</dd></dl><p>${r.first ? 'ปลดล็อกโครธันเป็นตัวเล่นแล้ว' : r.record ? 'ทำสถิติสูงสุดใหม่' : !r.win ? 'แพ้ได้แต้มครึ่งหนึ่ง เอาไปอัปสกิลแล้วกลับมาเอาคืน' : `แต้มสะสม ${K.fmt(S().pts)}`}</p><div class="row"><button class="btn hot" data-act="${next ? 'path' : 'again'}">${next ? (r.win ? 'ศึกต่อไป' : 'แก้มือ') : 'สู้อีกครั้ง'}</button><button class="btn ${K.UPS.some(u => S().up[u.id] < K.UP_MAX && S().pts >= K.upCost(S().up[u.id])) ? 'gold' : ''}" data-go="ups">อัปสกิล</button><button class="btn" data-go="title">เมนู</button></div>`, 'res');

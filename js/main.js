@@ -45,7 +45,7 @@
   // ---------- เริ่ม/จบแมตช์ ----------
   const full = () => { if (!matchMedia('(pointer:coarse)').matches || document.fullscreenElement || matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches) return; const r = document.documentElement; if (r.requestFullscreen) r.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {}); };
   app.fight = mode => {
-    const s = K.save; app.mode = mode; full(); let o; if (mode === 'path') { if (!s.camp) s.camp = { stage: 0, loop: s.clears }; const [foe, stage, lv] = K.PATH[s.camp.stage]; o = { p2: foe, stage, lv: lv + s.camp.loop * 2, title: s.camp.stage === 4 ? 'ศึกตัดสิน' : `ศึกที่ ${s.camp.stage + 1}` }; } else o = { p2: s.quick.foe, stage: s.quick.stage, lv: K.LVS[s.quick.lv][1] };
+    const s = K.save; app.mode = mode; full(); let o; if (mode === 'path') { if (!s.camp) s.camp = { stage: 0, loop: s.clears }; const [foe, stage, lv] = K.PATH[s.camp.stage]; o = { p2: foe, stage, lv: lv + s.camp.loop * 2, title: s.camp.stage === K.PATH.length - 1 ? 'ศึกตัดสิน' : `ศึกที่ ${s.camp.stage + 1}` }; } else o = { p2: s.quick.foe, stage: s.quick.stage, lv: K.LVS[s.quick.lv][1] };
     app.ctl.clear(); app.match = new K.Match({ p1: s.char, up: s.up, ctl: app.ctl, onEnd: finish, ...o }); app.scene = 'fight'; app.paused = false; K.store(); K.ui.hide(); acc = 0;
   };
   const finish = m => {

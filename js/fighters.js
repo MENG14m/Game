@@ -39,7 +39,8 @@
       skin: '#4a2226', skinL: '#7d3a3c', skinD: '#250d10', shirt: '#1b1418', pants: '#1b1418', trim: '#c4152a', glove: '#120c0f', boot: '#120c0f', hair: '#0d0709'
     }
   };
-  K.IDS = ['sing', 'wei', 'gorak', 'vesna', 'krod'];
+  K.IDS = ['sing', 'wei', 'gorak', 'vesna', 'krod']; // ตัวเพิ่มเติมอยู่ใน fighters2.js
+  K.SKIN = {}; // ส่วนวาดเฉพาะตัวของนักสู้ที่เพิ่มภายหลัง
 
   // ---------- ท่าทาง ----------
   // h=สะโพก t=เอียงลำตัว n=ก้มหัว a/b=เท้าหน้า/หลัง c/d=มือหน้า/หลัง r=หมุนทั้งตัว (y ขึ้นบน)
@@ -109,6 +110,7 @@
     return R;
   };
 
+  const INK = '#0b0708';
   // ---------- ผ้า/ผม: โซ่ verlet ----------
   const CHAINS = {
     sing: [{ at: 'head', o: [-15, -8], n: 5, l: 9, w: [4, 2], c: '#f2b632', c2: '#b5121f' }],
@@ -117,6 +119,7 @@
     vesna: [{ at: 'head', o: [-12, -12], n: 7, l: 9, w: [7, 2], c: '#d9dee8' }, { at: 'hip', o: [-9, -4], n: 5, l: 10, w: [11, 14], c: '#232a3d', edge: '#c81e4a' }],
     krod: [{ at: 'chest', o: [-15, 0], n: 8, l: 14, w: [16, 34], c: '#6d0c18', edge: '#2a0509' }]
   };
+  K.CHAINS = CHAINS; K.w = w; K.INK = INK;
   const anchor = (R, d, k) => { const p = R[d.at], a = d.at === 'head' ? R.th : R.ta, c = Math.cos(a), s = Math.sin(a); return { x: p.x + (d.o[0] * c - d.o[1] * s) * k, y: p.y + (d.o[0] * s + d.o[1] * c) * k }; };
   K.stepCloth = (f, wind = 0) => {
     const def = CHAINS[f.id], s = f.R.s;
@@ -137,7 +140,6 @@
   };
 
   // ---------- วาด ----------
-  const INK = '#0b0708';
   const seg = (c, p, q, a, b, m) => {
     const dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, g = Math.atan2(dy, dx), mx = p.x + dx * .42, my = p.y + dy * .42;
     c.moveTo(p.x + nx * a, p.y + ny * a); c.quadraticCurveTo(mx + nx * m, my + ny * m, q.x + nx * b, q.y + ny * b);
@@ -169,24 +171,26 @@
       if (!T && (d.edge || d.c2)) { c.strokeStyle = d.edge || d.c2; c.lineWidth = d.edge ? 3 : 1.6; c.beginPath(); (d.edge ? A : pt.map(q => [q.x, q.y])).forEach((q, j) => j ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); }
     });
 
-    const dk = { sing: ['#7a4224', '#6e0b14'], wei: ['#4a2b14', '#101a18'], gorak: ['#52687a', '#241912'], vesna: ['#141927', '#0d0f17'], krod: ['#0e0a0c', '#0e0a0c'] }[id];
+    const dk = { sing: ['#7a4224', '#6e0b14'], wei: ['#4a2b14', '#101a18'], gorak: ['#52687a', '#241912'], vesna: ['#141927', '#0d0f17'], krod: ['#0e0a0c', '#0e0a0c'] }[id] || [L.shirtD, L.pantsD];
+    const X = K.SKIN[id] || {}; let H;
     const sleeve = L.shirt;
     const arm = (s, e, wr, far) => {
-      const up = sleeve ? (far ? dk[0] : sleeve) : far ? L.skinD : L.skin, lo = id === 'wei' || id === 'vesna' || id === 'krod' ? (far ? dk[0] : id === 'krod' ? '#2a1e24' : sleeve) : far ? L.skinD : L.skin;
-      const hu = far ? null : sleeve ? { wei: '#a9692f', vesna: '#3f4a6b', krod: '#46323b' }[id] : L.skinL;
+      const up = sleeve ? (far ? dk[0] : sleeve) : far ? L.skinD : L.skin, lo = id === 'wei' || id === 'vesna' || id === 'krod' || L.long ? (far ? dk[0] : id === 'krod' ? '#2a1e24' : sleeve) : far ? L.skinD : L.skin;
+      const hu = far ? null : sleeve ? { wei: '#a9692f', vesna: '#3f4a6b', krod: '#46323b' }[id] || L.shirtL : L.skinL;
       limb([[s, e, 10.5 * m, 8 * m, 11.5 * m, up, hu], [e, wr, 8.4 * m, 6.4 * m, 9.6 * m, lo, hu]]);
       if (id === 'sing') { limb([[mix(s, e, .5), mix(s, e, .62), 10.6, 10.4, 10.6, L.pants]]); limb([[mix(e, wr, .35), wr, 8.6, 8, 8.8, far ? '#a89a7c' : L.glove, far ? null : '#fffaf0']]); if (!T) { c.strokeStyle = '#8d7a56'; c.lineWidth = 1.3; for (const k of [.5, .68, .86]) { const q = mix(e, wr, k), dx = wr.y - e.y, dy = e.x - wr.x, l = Math.hypot(dx, dy) || 1; c.beginPath(); c.moveTo(q.x + dx / l * 7, q.y + dy / l * 7); c.lineTo(q.x - dx / l * 7, q.y - dy / l * 7); c.stroke(); } } }
       if (id === 'wei' || id === 'krod' || id === 'gorak') limb([[mix(e, wr, .3), mix(e, wr, .92), 9.6 * m, 7.8 * m, 9.8 * m, id === 'krod' ? (far ? '#5c0a14' : L.trim) : far ? '#2f1a0c' : L.glove, far ? null : id === 'wei' ? L.trim : id === 'krod' ? '#ff5a5a' : '#6b4d38']]);
+      X.arm && X.arm(H, s, e, wr, far);
       // กำปั้น
       const g = Math.atan2(wr.y - e.y, wr.x - e.x), z = (id === 'vesna' ? 7.4 : 8.6) * Math.min(m, 1.3), fc = { x: wr.x + Math.cos(g) * z * .7, y: wr.y + Math.sin(g) * z * .7 };
       c.save(); c.translate(fc.x, fc.y); c.rotate(g); c.beginPath(); c.roundRect(-z, -z * .92, z * 2, z * 1.84, z * .55);
-      if (line) { c.strokeStyle = line; c.lineWidth = 4.5; c.stroke(); } const fcol = id === 'sing' ? L.glove : id === 'krod' || id === 'vesna' ? L.glove : L.skin; c.fillStyle = C(far && !T ? (id === 'sing' ? '#a89a7c' : id === 'wei' || id === 'gorak' ? L.skinD : fcol) : fcol); c.fill();
+      if (line) { c.strokeStyle = line; c.lineWidth = 4.5; c.stroke(); } const fcol = id === 'sing' ? L.glove : id === 'krod' || id === 'vesna' || L.gloved ? L.glove : L.skin; c.fillStyle = C(far && !T ? (id === 'sing' ? '#a89a7c' : id === 'wei' || id === 'gorak' || (K.SKIN[id] && !L.gloved) ? L.skinD : fcol) : fcol); c.fill();
       if (!T) { c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = 1.4; c.beginPath(); for (const y of [-.4, .05, .5]) { c.moveTo(z * .25, z * y); c.lineTo(z * .95, z * y); } c.stroke(); if (id === 'krod') { c.fillStyle = L.trim; for (const y of [-.6, 0, .6]) { poly(c, [z * .8, z * (y - .25), z * 1.7, z * y, z * .8, z * (y + .25)]); c.fill(); } } }
       c.restore();
     };
     const leg = (h, k, ft, planted, far) => {
-      const bare = !L.pants || id === 'sing' || id === 'gorak', sk = far ? L.skinD : L.skin, pc = far ? dk[1] : L.pants, hi = far ? null : bare ? L.skinL : { wei: '#35504a', vesna: '#30364f', krod: '#3b2c34' }[id];
-      const loose = id === 'wei' ? 1.18 : 1;
+      const bare = !L.pants || id === 'sing' || id === 'gorak' || L.bare, sk = far ? L.skinD : L.skin, pc = far ? dk[1] : L.pants, hi = far ? null : bare ? L.skinL : { wei: '#35504a', vesna: '#30364f', krod: '#3b2c34' }[id] || L.pantsL;
+      const loose = id === 'wei' ? 1.18 : L.loose || 1;
       // เท้า
       const g = planted ? 0 : Math.atan2(ft.y - k.y, ft.x - k.x) - Math.PI / 2 + .55, fl = (id === 'gorak' ? 25 : 21) * Math.min(1.15, .6 + m * .4);
       c.save(); c.translate(ft.x, ft.y); c.rotate(g); c.beginPath(); c.moveTo(-8, -6); c.lineTo(5, -7); c.quadraticCurveTo(fl * .7, -2, fl, 4); c.quadraticCurveTo(fl + 2, 9, fl - 3, 9); c.lineTo(-9, 9); c.quadraticCurveTo(-12, 2, -8, -6); c.closePath();
@@ -194,24 +198,27 @@
       if (!T && !far) { c.strokeStyle = L.boot ? 'rgba(255,255,255,.22)' : L.skinL; c.lineWidth = 2; c.beginPath(); c.moveTo(3, -4); c.quadraticCurveTo(fl * .6, 0, fl - 3, 5); c.stroke(); } c.restore();
       limb([[h, k, 14.5 * m * loose, 10.5 * m * loose, 15.5 * m * loose, bare ? sk : pc, hi], [k, ft, 10.4 * m * loose, (id === 'wei' ? 9 : 6.6) * m, 12.5 * m * loose, bare ? sk : pc, hi]]);
       if (id === 'sing') { limb([[mix(k, ft, .72), ft, 8.4, 8, 8.4, far ? '#6e0b14' : L.pants, far ? null : '#e2323c']]); const e = mix(h, k, .66); limb([[h, e, 16, 18, 16.5, pc, far ? null : '#e2323c']]); if (!T) { const dx = k.x - h.x, dy = k.y - h.y, l = Math.hypot(dx, dy) || 1; c.strokeStyle = far ? '#8a641a' : L.trim; c.lineWidth = 4; c.beginPath(); c.moveTo(e.x - dy / l * 17, e.y + dx / l * 17); c.quadraticCurveTo(e.x + dx / l * 7, e.y + dy / l * 7, e.x + dy / l * 17, e.y - dx / l * 17); c.stroke(); } }
+      X.leg && X.leg(H, h, k, ft, far);
       if (id === 'gorak') { limb([[mix(k, ft, .45), ft, 14.5, 12, 14, far ? '#241912' : '#4a372a', far ? null : '#8c6a48']]); limb([[h, mix(h, k, .62), 21, 24, 22, pc, far ? null : '#5a4433']]); }
       if (id === 'wei') limb([[mix(k, ft, .55), ft, 9.6, 8.8, 10, L.boot, far ? null : '#3a2a22']]);
       if (id === 'vesna') { limb([[mix(k, ft, .1), ft, 9.8, 6.8, 10.4, L.boot, far ? null : '#343a52']]); if (!T && !far) { c.strokeStyle = L.trim; c.lineWidth = 2.6; const q = mix(k, ft, .12), dx = ft.x - k.x, dy = ft.y - k.y, l = Math.hypot(dx, dy) || 1; c.beginPath(); c.moveTo(q.x - dy / l * 9, q.y + dx / l * 9); c.lineTo(q.x + dy / l * 9, q.y - dx / l * 9); c.stroke(); } }
       if (id === 'krod') { limb([[mix(k, ft, .08), mix(k, ft, .9), 14, 10, 14, far ? '#4a0811' : '#8e0f1f', far ? null : '#ff4a4a']]); c.beginPath(); c.arc(k.x, k.y, 10, 0, 7); if (line) { c.lineWidth = 3; c.strokeStyle = line; c.stroke(); } c.fillStyle = C(far ? '#1b1418' : '#3b2c34'); c.fill(); }
     };
 
+    const st = (w = 5) => { if (line) { c.strokeStyle = line; c.lineWidth = w; c.stroke(); } };
+    const fill = x => { c.fillStyle = C(x); c.fill(); };
+    const dl = (w, col, ...pts) => { if (T) return; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (const p of pts) { c.moveTo(p[0], p[1]); p.length === 4 ? c.lineTo(p[2], p[3]) : c.quadraticCurveTo(p[2], p[3], p[4], p[5]); } c.stroke(); };
+    H = { c, L, T, m, f, limb, st, fill, dl, shape: (col, a, w = 4) => { poly(c, a); st(w); fill(col); }, flat: (col, a) => { if (T) return; poly(c, a); c.fillStyle = col; c.fill(); }, dot: (col, x, y, q, w) => { c.beginPath(); c.arc(x, y, q, 0, 7); if (w) st(w); if (!T || w) fill(col); }, mix };
+    if (X.back) { c.save(); c.translate(R.head.x, R.head.y); c.rotate(R.th); X.back(H); c.restore(); }
     arm(R.sa, R.ea, R.wa, true);
     leg(R.ha, R.ka, R.fa, R.plA, true);
     leg(R.hb, R.kb, R.fb, R.plB, false);
 
     // ---------- ลำตัว ----------
-    const st = (w = 5) => { if (line) { c.strokeStyle = line; c.lineWidth = w; c.stroke(); } };
-    const fill = x => { c.fillStyle = C(x); c.fill(); };
-    const dl = (w, col, ...pts) => { if (T) return; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (const p of pts) { c.moveTo(p[0], p[1]); p.length === 4 ? c.lineTo(p[2], p[3]) : c.quadraticCurveTo(p[2], p[3], p[4], p[5]); } c.stroke(); };
     c.save(); c.translate(R.hip.x, R.hip.y); c.rotate(R.ta);
     // คอ
     c.beginPath(); c.roundRect(-8 * m, -74, 17 * m, 20, 5); st(); fill(id === 'krod' ? '#120c0f' : L.skinD);
-    const sw = 24 * m, ww = (id === 'gorak' ? 21 : id === 'vesna' ? 15 : 16.5) * m, hw = (id === 'vesna' ? 19 : 17) * m;
+    const sw = 24 * m, ww = (id === 'gorak' ? 21 : id === 'vesna' || L.fem ? 15 : 16.5) * m, hw = (id === 'vesna' || L.fem ? 19 : 17) * m;
     const body = () => { c.beginPath(); c.moveTo(-sw, -52); c.quadraticCurveTo(-sw * .7, -66, 0, -64); c.quadraticCurveTo(sw * .8, -66, sw, -51); c.quadraticCurveTo(sw + 5 * m, -36, ww, -16); c.lineTo(hw, 5); c.quadraticCurveTo(0, 13, -hw, 5); c.lineTo(-ww, -16); c.quadraticCurveTo(-sw - 2, -34, -sw, -52); c.closePath(); };
     body(); st(5.5); fill(L.shirt || L.skin);
     if (!T) {
@@ -221,6 +228,7 @@
         c.fillStyle = L.skinL; c.globalAlpha *= .75; c.beginPath(); c.ellipse(sw * .5, -47, sw * .42, 8, .18, 0, 7); c.ellipse(-sw * .12, -47, sw * .34, 7, -.12, 0, 7); c.fill(); c.globalAlpha /= .75;
         dl(2, L.skinD, [-sw * .4, -39, sw * .05, -33, sw * .22, -40], [sw * .22, -40, sw * .6, -32, sw * .95, -40], [sw * .24, -38, sw * .3, -8], [-ww * .3, -27, ww * .8, -27], [-ww * .3, -18, ww * .8, -18]);
       }
+      X.torso && X.torso(H, sw, ww);
       if (id === 'sing') { dl(2.2, 'rgba(25,10,8,.75)', [-20, -56, -10, -50], [-22, -48, -12, -44], [-20, -40, -12, -38], [22, -56, 14, -52], [24, -49, 16, -47]); }
       if (id === 'gorak') { dl(3, '#dff3ff', [4, -56, 14, -42], [12, -58, 22, -44]); dl(3, 'rgba(60,20,30,.6)', [-6, -30, 10, -20]); }
       if (id === 'wei') { // เกราะเกล็ด
@@ -232,7 +240,8 @@
       c.restore();
     }
     // เข็มขัด / ชายผ้า
-    c.beginPath(); c.roundRect(-hw - 1, -8, hw * 2 + 2, id === 'sing' ? 13 : 11, 4); st(4); fill({ sing: L.trim, wei: '#b3121d', gorak: '#1f1510', vesna: '#0c0d13', krod: '#3b2c34' }[id]);
+    c.beginPath(); c.roundRect(-hw - 1, -8, hw * 2 + 2, id === 'sing' ? 13 : 11, 4); st(4); fill({ sing: L.trim, wei: '#b3121d', gorak: '#1f1510', vesna: '#0c0d13', krod: '#3b2c34' }[id] || L.belt);
+    X.front && X.front(H, sw, hw);
     if (id === 'sing' && !T) dl(2, '#8a5a12', [-hw, -2, hw, -2]);
     if (id === 'wei') { c.beginPath(); c.moveTo(2, 0); c.lineTo(16, 1); c.lineTo(18, 34); c.lineTo(9, 40); c.lineTo(1, 33); c.closePath(); st(4); fill('#b3121d'); dl(2, L.trim, [3, 30, 9, 36], [9, 36, 17, 31]); }
     if (id === 'gorak') { c.beginPath(); c.moveTo(-6, 0); c.lineTo(20, 0); c.lineTo(20, 26); c.lineTo(14, 22); c.lineTo(9, 34); c.lineTo(3, 23); c.lineTo(-4, 30); c.closePath(); st(4); fill('#8c6a48'); c.beginPath(); c.arc(9, -2, 8, 0, 7); st(3); fill('#cfd8dd'); }
@@ -252,6 +261,7 @@
     };
     const shade = () => { if (T) return; c.save(); face(); c.clip(); c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(-12, 6, 13, 18, .3, 0, 7); c.fill(); c.fillStyle = L.skinL; c.globalAlpha *= .6; c.beginPath(); c.ellipse(8, -10, 7, 4, .3, 0, 7); c.fill(); c.restore(); };
     if (id !== 'krod') { face(); st(5); fill(L.skin); shade(); }
+    X.head && X.head(H, { eyes, hurt });
     if (id === 'sing') {
       c.beginPath(); c.moveTo(-16, 0); c.bezierCurveTo(-21, -27, 14, -32, 16, -9); c.lineTo(4, -12); c.lineTo(-6, -8); c.lineTo(-9, 2); c.closePath(); st(4); fill(L.hair); eyes();
       c.beginPath(); c.moveTo(-17, -7); c.quadraticCurveTo(0, -17, 17, -11); c.lineTo(16.5, -5.5); c.quadraticCurveTo(0, -11, -17, -1); c.closePath(); st(3.5); fill('#e8d9b8'); dl(1.8, '#b5121f', [-13, -5, -11, -9], [-6, -7.5, -4, -11.5], [2, -9, 4, -13], [10, -8, 12, -12]); dl(2, 'rgba(25,10,8,.8)', [2, 4, 7, 5], [1, 8, 5, 8.6]);

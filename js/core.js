@@ -31,7 +31,7 @@ const SAVE_KEY = 'krodhan.save.v1';
 const fresh = () => ({
   pts: 0, career: 0, best: 0, wins: 0, losses: 0, combo: 0, clears: 0, unlocked: false,
   char: 'sing', up: { punch: 0, kick: 0, skill: 0, hp: 0, guard: 0, charge: 0 },
-  camp: null, quick: { foe: 'wei', stage: 'wall', lv: 1 },
+  camp: null, pv: 2, quick: { foe: 'wei', stage: 'wall', lv: 1 },
   set: { sfx: true, mus: true, vib: true, big: false }
 });
 K.save = fresh();
@@ -41,7 +41,9 @@ K.load = () => {
     const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (d && typeof d === 'object') {
       const f = fresh();
-      K.save = { ...f, ...d, up: { ...f.up, ...d.up }, set: { ...f.set, ...d.set }, quick: { ...f.quick, ...d.quick } };
+      K.save = { ...f, ...d, up: { ...f.up, ...d.up }, set: { ...f.set, ...d.set }, quick: { ...f.quick, ...d.quick }, pv: 2 };
+      // เส้นทางเดิมมี 5 ศึก บอสอยู่ศึกที่ 5 ตอนนี้ย้ายไปศึกที่ 10
+      if (d.pv !== 2 && K.save.camp && K.save.camp.stage >= 4) K.save.camp.stage = 9;
     }
   } catch (e) { K.saveOK = false; }
 };
