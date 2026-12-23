@@ -197,7 +197,7 @@
       if (at.side === 0) { this.stats.hits++; this.stats.combo = Math.max(this.stats.combo, at.combo); this.add(dmg * 14); if (at.combo >= 3) this.add(at.combo * 25); K.buzz(heavy ? 35 : 14); } else K.buzz(heavy ? 60 : 25);
       this.stopF = o.stop ?? (heavy ? 9 : 5); FX.shakeIt(heavy ? 10 : 4);
       FX.burst(x, sy, heavy ? 74 : 48, heavy ? R.col : '#ffd98a', '#fff'); FX.sparks(x, sy, heavy ? 20 : 10, ['#fff', '#ffd24a', R.col], heavy ? 13 : 9, s); if (heavy) FX.ring(x, sy, 90, R.col2, 9); if (R.el === 'ice' && ty !== 'punch') FX.shard(x, sy, 7, ['#eaffff', '#5ad1ff'], 7);
-      A.play(heavy ? 'heavy' : ty === 'punch' ? 'punch' : 'kick'); if (Math.random() < .5 || heavy) A.play('kiai', de.R.pitch * 1.18, .7);
+      A.play(heavy ? 'heavy' : ty === 'punch' ? 'punch' : 'kick'); if (Math.random() < .5 || heavy) A.play('pain', de.R.pitch, heavy ? 1.5 : .6);
       const dead = de.hp <= 0; if (de.x < 130 || de.x > K.WORLD - 130) at.vx = -s * 5;
       if (o.held && !dead) return true;
       if (dead || mv.up || de.air || mv.low) {
@@ -207,12 +207,12 @@
       return true;
     }
     knock(at, de, ty) {
-      de.ko = true; this.live = false; this.slow = 64; this.stopF = 16; FX.flashIt(1, '#fff'); FX.shakeIt(20); A.charge(false); A.play('ko'); K.buzz([90, 40, 160]); this.koBy = ty; this.winner = at;
+      de.ko = true; this.live = false; this.slow = 64; this.stopF = 16; FX.flashIt(1, '#fff'); FX.shakeIt(20); A.charge(false); A.play('ko'); A.play('roar', de.R.pitch * 1.1, .9); K.buzz([90, 40, 160]); this.koBy = ty; this.winner = at;
       if (at.side === 0) { this.add(1000, 'น็อก'); if (ty === 'ult') { this.stats.ultKO++; this.add(1500); } } this.go('ko');
     }
 
     // ---------- อัลติ ----------
-    startUlt(f) { f.set('ult'); f.en = 0; f.vx = 0; f.inv = 999; f.hitOn = false; f.ul = { n: 0, lock: 0 }; f.ulPose = K.POSES.charge; f.face = (f === this.a ? this.e : this.a).x >= f.x ? 1 : -1; this.cine = { f: 0, who: f, doll: K.doll(f.id, 'block', { t: 14, cx: 62, cy: 104, dx: 30, dy: 96 }) }; A.charge(false); A.play('ult'); A.play('kiai', f.R.pitch, 2.4); K.buzz(80); }
+    startUlt(f) { f.set('ult'); f.en = 0; f.vx = 0; f.inv = 999; f.hitOn = false; f.ul = { n: 0, lock: 0 }; f.ulPose = K.POSES.charge; f.face = (f === this.a ? this.e : this.a).x >= f.x ? 1 : -1; this.cine = { f: 0, who: f, doll: K.doll(f.id, 'block', { t: 14, cx: 62, cy: 104, dx: 30, dy: 96 }) }; A.charge(false); A.play('ult'); A.play('roar', f.R.pitch, .95); K.buzz(80); }
     stepUlt(f, op) {
       const u = f.ul, R = f.R, s = f.face, M = { type: 'ult', dmg: 0, st: 20, kb: 3 }, end = () => { f.inv = 14; f.ulPose = null; f.set('idle'); f.turn = 1; if (op.st === 'held') op.set('hit', { stun: 10 }); };
       if (f.f > 240) return end();
@@ -256,7 +256,7 @@
       if (this.slow > 0) { this.slow--; if (this.t % 3) return; }
       this.ca.tick(); if (this.stopF > 0) { this.stopF--; return; }
       this.pf++;
-      if (this.phase === 'intro') { if (this.pf === 1) A.play('gong'); if (this.pf === 66) { A.play('fight'); FX.shakeIt(8); } if (this.pf > 84) { this.live = true; this.go('fight'); this.ca.b = {}; } }
+      if (this.phase === 'intro') { if (this.pf === 1) A.play('gong'); if (this.pf === 66) { A.play('fight'); if (this.e.R.boss) A.play('roar', this.e.R.pitch, 1.3); FX.shakeIt(8); } if (this.pf > 84) { this.live = true; this.go('fight'); this.ca.b = {}; } }
       if (this.ai1) this.ai1.step(a, e, this, this.ca); this.ai.step(e, a, this, this.ce);
       a.step(this, this.ca, e); if (this.cine) return; e.step(this, this.ce, a); if (this.cine) return; this.stepShots();
       for (const f of [a, e]) { if (f.comboT > 0 && --f.comboT === 0) f.combo = 0; }
