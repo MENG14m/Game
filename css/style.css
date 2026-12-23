@@ -23,22 +23,22 @@ button:focus-visible{outline:.18em solid var(--gold);outline-offset:.12em}
 .act::before{content:"";position:absolute;inset:.22em;border-radius:50%;background:var(--c);opacity:.72;z-index:-1}
 .act{isolation:isolate}
 .act.on{transform:scale(.9);border-color:#fff}.act.on::before{opacity:1}
-#bK{--z:5.6em;--x:1em;--y:.9em;--c:#c4101c}#bK,#bP{font-size:1.18em}
-#bP{--z:5.2em;--x:6.5em;--y:.5em;--c:#d8641a}
-#bB{--z:4.7em;--x:13.9em;--y:.7em;--c:#2f6d96}
-#bS{--z:5em;--x:7.3em;--y:6.9em;--c:#6a5a16}
-#bX{--z:5.4em;--x:1.3em;--y:7.6em;--c:#4a3a3f}
-.big .act{font-size:1.15em}.big #bK,.big #bP{font-size:1.36em}
+#bK{--z:5.42em;--x:.76em;--y:.6em;--c:#c4101c}#bK,#bP{font-size:1.18em}
+#bP{--z:5em;--x:6.61em;--y:.47em;--c:#d8641a}
+#bB{--z:4.7em;--x:14.2em;--y:.75em;--c:#2f6d96}
+#bS{--z:4.9em;--x:7.3em;--y:6.95em;--c:#6a5a16}
+#bX{--z:5.3em;--x:1.25em;--y:7.9em;--c:#4a3a3f}
+.big .act{font-size:1.15em}.big #bK,.big #bP{font-size:1.357em}
 #bS::before,#bX::before{background:conic-gradient(var(--c) calc(var(--v,0)*1%),#2b2026 0)}
 #bS.go{--c:#c9961c}#bS:not(.go){color:#fff6e68c}
 #bX.go{--c:#ff3b2e;border-color:var(--gold);animation:pulse .5s infinite alternate}
-@keyframes pulse{to{box-shadow:0 0 0 .5em #ffd24a59;transform:scale(1.07)}}
+@keyframes pulse{to{box-shadow:0 0 0 .3em #ffd24a59;transform:scale(1.03)}}
 #pad.vs .act,#pad.vs #joy{visibility:hidden}
-#bPause{position:absolute;top:.58em;right:calc(var(--hs,0px) + .8em);width:3.6em;height:3em;display:flex;flex-wrap:wrap;gap:.2em .34em;align-items:center;align-content:center;justify-content:center;background:rgba(11,7,8,.78);border:.14em solid rgba(255,246,230,.6);border-radius:.45em}
+#bPause{position:absolute;top:.58em;right:calc(var(--hs,0px) + .8em);width:2.2em;height:2.2em;display:flex;gap:.3em;align-items:center;justify-content:center;background:rgba(11,7,8,.78);border:.14em solid rgba(255,246,230,.6);border-radius:.45em}
 #bPause::after{content:'';position:absolute;inset:-.55em}
-#bPause b{flex:0 0 100%;text-align:center;font:italic 800 .9em/1.2 Kanit,Tahoma,sans-serif;color:var(--bone)}#bPause:active{background:var(--ink)}
+#bPause:active{background:var(--ink)}
 .box .note{margin:.7em 0 0;font-size:.95em;color:var(--ash);text-align:center}
-#bPause i{width:.36em;height:1em;background:var(--bone);box-shadow:0 0 0 .14em var(--ink)}
+#bPause i{width:.32em;height:1em;background:var(--bone);box-shadow:0 0 0 .14em var(--ink)}
 
 /* ---------- เมนู ---------- */
 #ui{position:absolute;inset:0;pointer-events:none}
