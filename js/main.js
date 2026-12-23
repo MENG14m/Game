@@ -22,7 +22,7 @@
     st.style.width = pw + 'px'; st.style.height = ph + 'px'; st.style.fontSize = app.em + 'px'; box = { x: bar + ox, y: oy, w };
     if (rot) { st.style.left = (w - oy) + 'px'; st.style.top = (bar + ox) + 'px'; st.style.transform = 'rotate(90deg)'; } else { st.style.left = ox + 'px'; st.style.top = oy + 'px'; st.style.transform = 'none'; }
     const [t, r, b, l] = rot ? [I[1], I[2], I[3], 0] : I;
-    app.sl = Math.max(0, l - ox); app.sr = Math.max(0, r - ox); app.sb = Math.max(0, b - oy) * .5; app.st = Math.max(0, t - oy); for (const n of ['sl', 'sr', 'sb', 'st']) st.style.setProperty('--' + n, app[n] + 'px'); K.safe = Math.max(app.sl, app.sr) / k;
+    app.sl = Math.max(0, l - ox); app.sr = Math.max(0, r - ox); app.sb = Math.max(0, b - oy) * .5; app.st = Math.max(0, t - oy); for (const n of ['sl', 'sr', 'sb', 'st']) st.style.setProperty('--' + n, app[n] + 'px'); K.safe = Math.max(app.sl, app.sr) / k; st.style.setProperty('--hs', K.safe * k + 'px');
     const d = Math.min(devicePixelRatio || 1, q), px = Math.min(pw * d, 1900); cv.width = Math.round(px); cv.height = Math.round(px * K.H / K.W); K.ui.layout();
   };
   app.pt = e => app.rot ? { x: e.clientY - box.x, y: box.w - box.y - e.clientX } : { x: e.clientX - box.x, y: e.clientY - box.y };

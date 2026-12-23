@@ -395,8 +395,9 @@
     }
 
     hud(c) {
-      const W = K.W, S = 22 + (K.safe || 0), bw = W / 2 - S - 52, F = (z, w = 800) => `${w === 800 ? 'italic ' : ''}${w} ${z}px Kanit, sans-serif`; c.save(); c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
-      const g = c.createLinearGradient(0, 0, 0, 96); g.addColorStop(0, 'rgba(8,2,4,.72)'); g.addColorStop(1, 'rgba(8,2,4,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 96);
+      // เว้นมุมขวาบนไว้ให้ปุ่มหยุด (#bPause) แล้วเลื่อนแถบเลือดกับเวลาทั้งชุดมาทางซ้าย
+      const W = K.W - 95, S = 22 + (K.safe || 0), bw = W / 2 - S - 52, F = (z, w = 800) => `${w === 800 ? 'italic ' : ''}${w} ${z}px Kanit, sans-serif`; c.save(); c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
+      const g = c.createLinearGradient(0, 0, 0, 96); g.addColorStop(0, 'rgba(8,2,4,.72)'); g.addColorStop(1, 'rgba(8,2,4,0)'); c.fillStyle = g; c.fillRect(0, 0, K.W, 96);
       const txt = (t, x, y, al, col) => { c.textAlign = al; c.lineWidth = 5; c.strokeStyle = '#0b0708'; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); };
       const bar = (x, y, w, h, sk) => { c.beginPath(); c.moveTo(x + sk, y); c.lineTo(x + w + sk, y); c.lineTo(x + w - sk, y + h); c.lineTo(x - sk, y + h); c.closePath(); };
       for (const f of [this.a, this.e]) {
@@ -405,7 +406,7 @@
         // เลือดหดเข้าหานาฬิกากลางจอ
         c.fillStyle = '#fff2d8'; c.fillRect(x + bw * (1 - rl) - 6, y, bw * rl + 12, h); const q = c.createLinearGradient(0, y, 0, y + h); const [c1, c2] = low ? (this.t % 20 < 10 ? ['#ff5a4a', '#c4101c'] : ['#ffb09a', '#e0303a']) : ['#ffd24a', '#e2261f']; q.addColorStop(0, c1); q.addColorStop(1, c2); c.fillStyle = q; c.fillRect(x + bw * (1 - r) - (r ? 6 : 0), y, bw * r + 12, h); c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(x, y + 3, bw, 4); c.restore();
         // เกจพลัง
-        const ew = bw * .66, ex = x + 6, ey = y + h + 25, eh = 13, full = f.en >= 100; bar(ex - 3, ey - 3, ew + 6, eh + 6, -3); c.fillStyle = '#0b0708'; c.fill(); bar(ex, ey, ew, eh, -2); c.fillStyle = '#2b2026'; c.fill(); c.save(); c.clip(); c.fillStyle = full ? (this.t % 12 < 6 ? '#fff' : f.R.col2) : f.R.col; c.fillRect(ex - 4, ey, (ew + 8) * f.en / 100, eh); if (!full) { c.fillStyle = '#0b0708'; for (const k of [.3, .6, .9]) c.fillRect(ex + ew * k, ey, 2.5, eh); } c.restore(); if (!f.side && this.need > 0 && this.need % 10 > 4) { c.strokeStyle = '#ff3b2e'; c.lineWidth = 3; bar(ex - 3, ey - 3, ew + 6, eh + 6, -3); c.stroke(); }
+        const ew = Math.min(bw * .66, bw - 160), ex = x + 6, ey = y + h + 25, eh = 13, full = f.en >= 100; bar(ex - 3, ey - 3, ew + 6, eh + 6, -3); c.fillStyle = '#0b0708'; c.fill(); bar(ex, ey, ew, eh, -2); c.fillStyle = '#2b2026'; c.fill(); c.save(); c.clip(); c.fillStyle = full ? (this.t % 12 < 6 ? '#fff' : f.R.col2) : f.R.col; c.fillRect(ex - 4, ey, (ew + 8) * f.en / 100, eh); if (!full) { c.fillStyle = '#0b0708'; for (const k of [.3, .6, .9]) c.fillRect(ex + ew * k, ey, 2.5, eh); } c.restore(); if (!f.side && this.need > 0 && this.need % 10 > 4) { c.strokeStyle = '#ff3b2e'; c.lineWidth = 3; bar(ex - 3, ey - 3, ew + 6, eh + 6, -3); c.stroke(); }
         if (f.gd < 99) { c.fillStyle = '#0b0708'; c.fillRect(ex, ey + 18, ew * .5 + 4, 7); c.fillStyle = f.gd < 35 ? '#ff5a4a' : '#9fd4ff'; c.fillRect(ex + 2, ey + 20, ew * .5 * Math.max(0, f.gd) / 100, 3); }
         for (let i = 0; i < 2; i++) { const px = x + bw - 14 - i * 26, py = y + h + 17; c.save(); c.translate(px, py); c.rotate(Math.PI / 4); c.fillStyle = '#0b0708'; c.fillRect(-10, -10, 20, 20); c.fillStyle = i < f.wins ? '#ffd24a' : '#4b3338'; c.fillRect(-6.5, -6.5, 13, 13); c.restore(); } c.restore();
         c.font = F(20); txt(f.R.name + (f.alt ? ' (เงา)' : ''), f.side ? W - S - 2 : S + 2, 60, f.side ? 'right' : 'left', '#fff6e6'); if (full) { c.font = F(19); txt('อัลติพร้อม', f.side ? W - S - ew - 18 : S + ew + 18, ey + 13, f.side ? 'right' : 'left', this.t % 20 < 10 ? '#ffd24a' : '#fff'); }

@@ -34,10 +34,11 @@ button:focus-visible{outline:.18em solid var(--gold);outline-offset:.12em}
 #bX.go{--c:#ff3b2e;border-color:var(--gold);animation:pulse .5s infinite alternate}
 @keyframes pulse{to{box-shadow:0 0 0 .5em #ffd24a59;transform:scale(1.07)}}
 #pad.vs .act,#pad.vs #joy{visibility:hidden}
-#bPause{position:absolute;top:calc(var(--st) + 4.1em);right:calc(var(--sr) + 1.1em);width:6.6em;height:2.8em;display:flex;gap:.3em;align-items:center;justify-content:center;background:rgba(11,7,8,.72);border:.14em solid rgba(255,246,230,.6);clip-path:none;border-radius:.5em}
-#bPause b{font:italic 800 1.15em/1 Kanit,Tahoma,sans-serif;color:var(--bone);margin-left:.3em}#bPause:active{background:var(--ink)}
+#bPause{position:absolute;top:.58em;right:calc(var(--hs,0px) + .8em);width:3.6em;height:3em;display:flex;flex-wrap:wrap;gap:.2em .34em;align-items:center;align-content:center;justify-content:center;background:rgba(11,7,8,.78);border:.14em solid rgba(255,246,230,.6);border-radius:.45em}
+#bPause::after{content:'';position:absolute;inset:-.55em}
+#bPause b{flex:0 0 100%;text-align:center;font:italic 800 .9em/1.2 Kanit,Tahoma,sans-serif;color:var(--bone)}#bPause:active{background:var(--ink)}
 .box .note{margin:.7em 0 0;font-size:.95em;color:var(--ash);text-align:center}
-#bPause i{width:.42em;height:1.3em;background:var(--bone);box-shadow:0 0 0 .14em var(--ink)}
+#bPause i{width:.36em;height:1em;background:var(--bone);box-shadow:0 0 0 .14em var(--ink)}
 
 /* ---------- เมนู ---------- */
 #ui{position:absolute;inset:0;pointer-events:none}
