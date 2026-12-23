@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>KRODHAN กำปั้นพิโรธ</title>
+<meta name="claude:search" content="KRODHAN is a landscape 2D one-on-one fighting game for phones, in Thai. Players punch, kick, block, charge a power gauge, fire skills and ultimates in best-of-three matches across the Great Wall, a jungle, an ice cave and a snow town. Dark red, fierce hand-drawn canvas art with synthesized sound; points buy upgrades. Also known as an arcade versus fighter or martial arts brawler.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0708">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KRODHAN">
+<meta name="description" content="เกมต่อสู้ 1 ต่อ 1 แนวนอนสำหรับมือถือ เล่นออฟไลน์ได้">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv"></canvas>
+
+  <div id="pad" hidden>
+    <div id="joy"><i id="knob"></i></div>
+    <button class="act" id="bB" data-k="b">กัน</button>
+    <button class="act" id="bP" data-k="p">หมัด</button>
+    <button class="act" id="bK" data-k="k">เตะ</button>
+    <button class="act" id="bS" data-k="s">สกิล</button>
+    <button class="act" id="bX" data-k="x"><span>ชาร์จ</span></button>
+    <button id="bPause" aria-label="หยุดเกม"><i></i><i></i></button>
+  </div>
+
+  <main id="ui"></main>
+</div>
+<noscript>เกมนี้ต้องเปิดใช้ JavaScript</noscript>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fighters.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/fight.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
