@@ -4,35 +4,35 @@
   // ---------- รายชื่อนักสู้ (ตัวละครออกแบบใหม่ทั้งหมด) ----------
   K.ROSTER = {
     sing: {
-      name: 'สิงห์คำ', en: 'SING KHAM', from: 'มวยป่าแดนสยาม', home: 'jungle', col: '#ff6a1a', col2: '#ffd24a', pitch: 165,
+      name: 'สิงห์คำ', en: 'SING KHAM', from: 'มวยป่าแดนสยาม', home: 'jungle', col: '#ff6a1a', col2: '#ffd24a', pitch: 165, say: .5,
       s: 1.02, m: 1, hp: 1.06, pow: 1.08, spd: 1.08, stat: [7, 7, 8],
       sk: 'rush', skName: 'เข่าลอยพยัคฆ์', ult: 'barrage', ultName: 'พยัคฆ์คลั่งแปดทิศ', el: 'fire',
       bio: 'เข้าไว ต่อเนื่องหนัก สกิลพุ่งเข่าทะลุระยะ',
       skin: '#b8703d', skinL: '#e09a5e', skinD: '#7a4224', shirt: null, pants: '#b5121f', trim: '#f2b632', glove: '#e8d9b8', boot: null, hair: '#16100e'
     },
     wei: {
-      name: 'เว่ยเถี่ย', en: 'WEI TIE', from: 'ผู้พิทักษ์กำแพงเมืองจีน', home: 'wall', col: '#19c7a0', col2: '#d8fff0', pitch: 135,
+      name: 'เว่ยเถี่ย', en: 'WEI TIE', from: 'ผู้พิทักษ์กำแพงเมืองจีน', home: 'wall', col: '#19c7a0', col2: '#d8fff0', pitch: 135, say: .35,
       s: 1.04, m: 1.1, hp: 1.03, pow: .98, spd: .96, stat: [8, 7, 6],
       sk: 'proj', skName: 'ฝ่ามือมังกรหยก', ult: 'beam', ultName: 'มังกรหยกทลายฟ้า', el: 'jade',
       bio: 'คุมระยะด้วยพลังลมปราณ ยิงไกลกดดันคู่ต่อสู้',
       skin: '#d79d6c', skinL: '#f3c795', skinD: '#965f3c', shirt: '#7c4a22', pants: '#1f2f2b', trim: '#c9963a', glove: '#5a3318', boot: '#120d0b', hair: '#1a1412'
     },
     gorak: {
-      name: 'โกรัค', en: 'GORAK', from: 'อสูรแห่งถ้ำน้ำแข็ง', home: 'cave', col: '#5ad1ff', col2: '#eafcff', pitch: 95,
+      name: 'โกรัค', en: 'GORAK', from: 'อสูรแห่งถ้ำน้ำแข็ง', home: 'cave', col: '#5ad1ff', col2: '#eafcff', pitch: 95, say: .1,
       s: 1.13, m: 1.42, hp: 1.2, pow: 1.17, spd: .88, stat: [10, 10, 3],
       sk: 'quake', skName: 'ทุบธรณีเยือกแข็ง', ult: 'quakes', ultName: 'หิมะถล่มกลืนโลก', el: 'ice',
       bio: 'ช้าแต่หนักและอึดที่สุด ทุบพื้นส่งคลื่นน้ำแข็ง',
       skin: '#7f98ab', skinL: '#b5cddb', skinD: '#475d70', shirt: null, pants: '#3a2a20', trim: '#8c6a48', glove: '#33241b', boot: '#2a1d16', hair: '#e6edf2'
     },
     vesna: {
-      name: 'เวสนา', en: 'VESNA', from: 'หน่วยล่าแห่งเมืองหิมะ', home: 'town', col: '#ff3f7a', col2: '#ffe0ea', pitch: 260,
+      name: 'เวสนา', en: 'VESNA', from: 'หน่วยล่าแห่งเมืองหิมะ', home: 'town', col: '#ff3f7a', col2: '#ffe0ea', pitch: 260, say: 1.05,
       s: .98, m: .84, hp: 1.05, pow: 1.2, spd: 1.2, stat: [5, 6, 10],
       sk: 'spin', skName: 'พายุแข้งเหมันต์', ult: 'barrage', ultName: 'ล่าสังหารสิบสี่คมหิมะ', el: 'snow',
       bio: 'เร็วที่สุด เตะหมุนโดนหลายครั้งในท่าเดียว',
       skin: '#e8b598', skinL: '#ffdac4', skinD: '#a86d58', shirt: '#232a3d', pants: '#171a26', trim: '#c81e4a', glove: '#0f1119', boot: '#0c0d13', hair: '#d9dee8'
     },
     krod: {
-      name: 'โครธัน', en: 'KRODHAN', from: 'จ้าวแห่งความพิโรธ', home: 'final', col: '#ff1d2e', col2: '#ffb199', pitch: 78,
+      name: 'โครธัน', en: 'KRODHAN', from: 'จ้าวแห่งความพิโรธ', home: 'final', col: '#ff1d2e', col2: '#ffb199', pitch: 78, say: .1,
       s: 1.16, m: 1.28, hp: 1.1, pow: 1.08, spd: .95, stat: [9, 9, 6], boss: true,
       sk: 'proj', skName: 'เพลิงโลหิต', ult: 'beam', ultName: 'พิโรธดับสูญ', el: 'blood',
       bio: 'บอสสุดท้าย ชนะเส้นทางนักสู้เพื่อปลดล็อก',

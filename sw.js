@@ -1,6 +1,6 @@
 'use strict';
 // เก็บเกมทั้งเกมไว้ในเครื่อง เล่นได้ตอนไม่มีเน็ต (เปลี่ยนเลขเวอร์ชันเมื่อแก้ไฟล์)
-const V = 'krodhan-3';
+const V = 'krodhan-4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'icons/icon-192.png', 'icons/icon-512.png',
   ...['core', 'audio', 'fighters', 'stages', 'fx', 'fight', 'ui', 'main'].map(n => `js/${n}.js`),
   ...['thai-500-normal', 'latin-500-normal', 'thai-800-italic', 'latin-800-italic'].map(n => `fonts/kanit-${n}.woff2`)];

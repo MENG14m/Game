@@ -53,7 +53,7 @@
     if (m.win) { s.wins++; if (app.mode === 'path') { if (++s.camp.stage >= K.PATH.length) { r.clear = true; r.first = !s.unlocked; r.gain += 10000; s.unlocked = true; s.clears++; s.camp = null; } } } else s.losses++;
     r.record = m.score > s.best; if (r.record) s.best = m.score; s.combo = Math.max(s.combo, r.combo); s.pts += r.gain; s.career += r.gain; K.store(); K.ui.releaseAll(); A.charge(false); K.ui.go('result', r);
   };
-  app.pause = on => { if (!app.match || app.match.phase === 'over' || app.scene !== 'fight') return; app.paused = on; K.ui.releaseAll(); A.charge(false); if (on) { A.music(null); K.ui.go('pause'); } else { A.unlock(); A.music(app.match.stage.song); K.ui.hide(); last = 0; } };
+  app.pause = on => { if (!app.match || app.match.phase === 'over' || app.scene !== 'fight') return; app.paused = on; K.ui.releaseAll(); A.charge(false); A.hush(); if (on) { A.music(null); K.ui.go('pause'); } else { A.unlock(); A.music(app.match.stage.song); K.ui.hide(); last = 0; } };
   app.quit = () => { app.match = null; app.paused = false; K.ui.go('title'); };
   // สลับแอป/ล็อกจอ/ไฟเขียวแล้ว: หยุดเกมให้อัตโนมัติ
   const hide = () => { if (app.match && !app.paused) app.pause(true); K.store(); A.suspend(); };

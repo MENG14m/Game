@@ -3,6 +3,7 @@
 {
   const G = K.GROUND, FX = K.fx, A = K.audio, SKILL = 30;
   K.SKILL_COST = SKILL;
+  K.TAUNT = 'ฝึกอีกพันปีก็ไม่ชนะข้าหรอก';
   const FREE = { idle: 1, walk: 1, crouch: 1, block: 1, charge: 1 };
 
   // ---------- ตัวรับคำสั่ง (ใช้ร่วมกันทั้งคนและ AI) ----------
@@ -269,10 +270,11 @@
       if (this.phase === 'ko') this.stepKO();
     }
     stepKO() {
-      const w = this.winner; if (this.pf === 1) this.posed = false; if (this.pf === 46 && w) A.play(w === this.a ? 'win' : 'lose');
+      const w = this.winner; if (this.pf === 1) this.posed = false; if (this.pf === 46 && w) { A.play(w === this.a ? 'win' : 'lose'); }
       if (this.pf >= 46 && w && !this.posed && !w.air && FREE[w.st]) { this.posed = true; w.inv = 0; w.set('win'); }
+      if (this.pf === 78 && w === this.a && !A.say(K.TAUNT, w.R.say)) A.play('kiai', w.R.pitch, 2);
       if (this.pf === 50 && w === this.a) { if (w.hp >= w.max - .5) { this.stats.perfect++; this.add(2000, 'ไร้รอยแผล'); } if (this.time > 0) this.add(this.time / 60 * 20, 'เวลา'); }
-      if (this.pf < 140) return;
+      const long = w === this.a, skip = long && this.pf > 95 && (this.ca.use('p') || this.ca.use('k')); if (this.pf < (long ? 260 : 140) && !skip) return; A.hush();
       if (w) { w.wins++; if (w === this.e) this.stats.roundsLost++; }
       if (w && w.wins >= 2) { this.go('over'); this.win = w === this.a; this.o.onEnd && this.o.onEnd(this); return; }
       if (w) this.round++; const ea = this.a.en, ee = this.e.en; this.place(); this.a.en = ea; this.e.en = ee; this.go('intro');
@@ -343,9 +345,9 @@
       const s = Math.ceil(this.time / 60); c.font = F(46); txt(String(s).padStart(2, '0'), W / 2 - 2, 50, 'center', s <= 10 && this.t % 30 < 15 ? '#ff5a4a' : '#fff6e6'); c.font = F(17); txt(K.fmt(this.score), W / 2, 74, 'center', '#ffd24a'); c.restore();
     }
     banner(c) {
-      const W = K.W, p = this.phase, f = this.pf; let t, sub, k = 1; if (p === 'intro') { if (f < 60) { t = this.a.wins === 1 && this.e.wins === 1 ? 'ยกตัดสิน' : `ยกที่ ${this.round}`; sub = this.stage.name; k = Math.min(1, f / 8) * Math.min(1, (60 - f) / 6); } else { t = 'สู้!'; k = Math.min(1, (f - 60) / 5); } }
-      else if (p === 'ko' && f < 130) { if (this.koBy === 'time') { t = 'หมดเวลา'; sub = this.winner ? `${this.winner.R.name} ชนะยกนี้` : 'เสมอ แข่งยกนี้ใหม่'; } else if (f < 56) { t = 'น็อกเอาต์'; } else { t = `${this.winner.R.name} ชนะ`; sub = this.winner === this.a && this.winner.hp >= this.winner.max - .5 ? 'ไร้รอยแผล' : ''; } k = Math.min(1, f / 5); }
-      if (!t || k <= 0) return; c.save(); c.translate(W / 2, 236); c.globalAlpha = k; c.fillStyle = 'rgba(143,16,27,.92)'; c.beginPath(); c.moveTo(-W * .6, -44 * k + 16); c.lineTo(W * .6, -44 * k - 16); c.lineTo(W * .6, 44 * k - 16); c.lineTo(-W * .6, 44 * k + 16); c.fill(); c.rotate(-Math.atan2(32, W * 1.2)); const z = 1 + (1 - k) * 1.2; c.scale(z, z); c.textAlign = 'center'; c.lineJoin = 'round'; c.font = 'italic 800 72px Kanit, sans-serif'; c.lineWidth = 15; c.strokeStyle = '#0b0708'; c.strokeText(t, 0, sub ? 17 : 24); c.fillStyle = '#fff6e6'; c.fillText(t, 0, sub ? 17 : 24); if (sub) { c.font = '500 21px Kanit, sans-serif'; c.lineWidth = 6; c.strokeText(sub, 0, 52); c.fillStyle = '#ffd24a'; c.fillText(sub, 0, 52); } c.restore();
+      const W = K.W, p = this.phase, f = this.pf; let t, sub, k = 1, big = 0; if (p === 'intro') { if (f < 60) { t = this.a.wins === 1 && this.e.wins === 1 ? 'ยกตัดสิน' : `ยกที่ ${this.round}`; sub = this.stage.name; k = Math.min(1, f / 8) * Math.min(1, (60 - f) / 6); } else { t = 'สู้!'; k = Math.min(1, (f - 60) / 5); } }
+      else if (p === 'ko' && f < (this.winner === this.a ? 250 : 130)) { if (this.koBy === 'time') { t = 'หมดเวลา'; sub = this.winner ? `${this.winner.R.name} ชนะยกนี้` : 'เสมอ แข่งยกนี้ใหม่'; } else if (f < 56) { t = 'K.O.'; big = 1; } else if (f > 77 && this.winner === this.a) { t = K.TAUNT; sub = this.winner.R.name; k = Math.min(1, (f - 77) / 5); } else { t = `${this.winner.R.name} ชนะ`; sub = this.winner === this.a && this.winner.hp >= this.winner.max - .5 ? 'ไร้รอยแผล' : ''; } if (t !== K.TAUNT) k = Math.min(1, f / 5); }
+      if (!t || k <= 0) return; c.save(); c.translate(W / 2, t === K.TAUNT ? 164 : 236); c.globalAlpha = k; c.fillStyle = 'rgba(143,16,27,.92)'; c.beginPath(); c.moveTo(-W * .6, -44 * k + 16); c.lineTo(W * .6, -44 * k - 16); c.lineTo(W * .6, 44 * k - 16); c.lineTo(-W * .6, 44 * k + 16); c.fill(); c.rotate(-Math.atan2(32, W * 1.2)); const z = 1 + (1 - k) * 1.2; c.scale(z, z); c.textAlign = 'center'; c.lineJoin = 'round'; let px = big ? 168 : 72; c.font = `italic 800 ${px}px Kanit, sans-serif`; const w = c.measureText(t).width; if (w > W * .84) { px *= W * .84 / w; c.font = `italic 800 ${px}px Kanit, sans-serif`; } const y = big ? 58 : sub ? 17 : 24; c.lineWidth = big ? 30 : 15; c.strokeStyle = '#0b0708'; c.strokeText(t, 0, y); c.fillStyle = big ? '#ffd24a' : '#fff6e6'; c.fillText(t, 0, y); if (sub) { c.font = '500 21px Kanit, sans-serif'; c.lineWidth = 6; c.strokeText(sub, 0, 52); c.fillStyle = '#ffd24a'; c.fillText(sub, 0, 52); } c.restore();
     }
   };
 }
